@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Intro Beta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="li-header">
+    <div class="container li-nav">
+      <a class="li-brand" href="index.html">
+        <span class="li-brand-badge network-badge" aria-hidden="true">
+          <span class="network-node node-left"></span>
+          <span class="network-node node-top"></span>
+          <span class="network-node node-right"></span>
+        </span>
+        <span class="li-brand-text">
+          <strong>Agent Intro</strong>
+          <span>Founder beta</span>
+        </span>
+      </a>
+      <nav class="li-nav-links">
+        <a href="index.html">Home</a>
+        <a href="app.html">Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="li-page">
+    <section class="container page-intro">
+      <div class="section-label">Founder beta application</div>
+      <h1>Join the first cohort testing qualified introductions for professional networks.</h1>
+      <p>
+        We’re starting with founders who are actively looking for design partners and early customers, and who want higher-signal introductions than a typical networking inbox provides.
+      </p>
+    </section>
+
+    <section class="container beta-layout-grid">
+      <section class="card flat-card panel-card form-card">
+        <div class="panel-header">
+          <div>
+            <span class="panel-kicker">Application</span>
+            <h2>Apply for founder beta</h2>
+          </div>
+          <span class="panel-chip">Main action</span>
+        </div>
+
+        <form id="beta-form" class="stacked-form">
+          <div class="form-grid">
+            <label>
+              Name
+              <input type="text" id="betaName" required />
+            </label>
+            <label>
+              Email
+              <input type="email" id="betaEmail" required />
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Company
+              <input type="text" id="betaCompany" required />
+            </label>
+            <label>
+              Role
+              <select id="betaRole">
+                <option>Founder</option>
+                <option>PM</option>
+                <option>Sales</option>
+                <option>Recruiter</option>
+                <option>Operator</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Who do you want introductions to?
+            <textarea id="betaNeed" required placeholder="Example: PM leaders at B2B SaaS companies who own onboarding and are open to being design partners."></textarea>
+          </label>
+
+          <label>
+            Who would your side actually accept introductions from?
+            <textarea id="betaSupply" required placeholder="Example: founders building onboarding, workflow, or customer-research products with strong context and a clear ask."></textarea>
+          </label>
+
+          <div class="form-grid">
+            <label>
+              Warm network size estimate
+              <select id="betaNetwork">
+                <option>0-20 trusted contacts</option>
+                <option>20-100 trusted contacts</option>
+                <option>100-500 trusted contacts</option>
+                <option>500+</option>
+              </select>
+            </label>
+            <label>
+              Willing to be a design partner?
+              <select id="betaPartner">
+                <option>Yes</option>
+                <option>Maybe</option>
+                <option>No</option>
+              </select>
+            </label>
+          </div>
+
+          <button type="submit" class="button button-primary full-width">Save application</button>
+        </form>
+      </section>
+
+      <aside class="sidebar-stack">
+        <section class="card flat-card panel-card sidebar-card">
+          <div class="panel-header compact-header">
+            <div>
+              <span class="panel-kicker">Good fit</span>
+              <h2>Who we want first</h2>
+            </div>
+          </div>
+          <ul class="plain-list compact-list">
+            <li>Founders who already know the kinds of people they want to meet</li>
+            <li>Teams willing to define clear “yes” and “no” receiver rules</li>
+            <li>Users who value trust and context over raw outreach volume</li>
+            <li>People who can test real design-partner or customer requests</li>
+          </ul>
+        </section>
+
+        <section class="card flat-card panel-card sidebar-card">
+          <div class="panel-header compact-header">
+            <div>
+              <span class="panel-kicker">Next steps</span>
+              <h2>What happens after you apply</h2>
+            </div>
+          </div>
+          <ol class="number-list">
+            <li>We review your intro needs and receiver preferences</li>
+            <li>You define the professional context your side cares about</li>
+            <li>You submit your first qualified request</li>
+            <li>We review approvals, rejections, and feedback with you</li>
+          </ol>
+        </section>
+      </aside>
+    </section>
+
+    <section class="container applicants-section">
+      <section class="card flat-card panel-card saved-panel">
+        <div class="saved-top-row">
+          <div>
+            <span class="panel-kicker">Applications</span>
+            <h2>Current beta applicants</h2>
+          </div>
+          <div class="saved-actions">
+            <div id="beta-count" class="meta-chip">0 users saved</div>
+            <button id="export-beta" class="button button-secondary small-button" type="button">Export CSV</button>
+            <button id="clear-beta" class="button button-secondary small-button" type="button">Clear demo data</button>
+          </div>
+        </div>
+        <div id="beta-list" class="saved-list muted">No signups yet.</div>
+        <pre id="beta-export" class="export-box"></pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="beta.js"></script>
+</body>
+</html>

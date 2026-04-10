@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Intro Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="li-header">
+    <div class="container li-nav">
+      <a class="li-brand" href="index.html">
+        <span class="li-brand-badge network-badge" aria-hidden="true">
+          <span class="network-node node-left"></span>
+          <span class="network-node node-top"></span>
+          <span class="network-node node-right"></span>
+        </span>
+        <span class="li-brand-text">
+          <strong>Agent Intro</strong>
+          <span>Qualification demo</span>
+        </span>
+      </a>
+      <nav class="li-nav-links">
+        <a href="index.html">Home</a>
+        <a href="beta.html">Beta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="li-page">
+    <section class="container page-intro">
+      <div class="section-label">Interactive demo</div>
+      <h1>Review an intro request the way a professional network should.</h1>
+      <p>
+        The sender supplies professional context. The receiver publishes preferences. The system decides whether the request should be surfaced, held for review, or rejected.
+      </p>
+    </section>
+
+    <section class="container app-layout-grid">
+      <form id="request-form" class="card flat-card panel-card form-card">
+        <div class="panel-header">
+          <div>
+            <span class="panel-kicker">Sender request</span>
+            <h2>Request an introduction</h2>
+          </div>
+          <span class="panel-chip">Step 1</span>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Sender name
+            <input type="text" id="senderName" value="Arjun" />
+          </label>
+          <label>
+            Company
+            <input type="text" id="company" value="OrbitAI" />
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Target role
+            <select id="targetRole">
+              <option value="product">Product leaders</option>
+              <option value="engineering">Engineering leaders</option>
+              <option value="design">Design leaders</option>
+              <option value="sales">Sales leaders</option>
+              <option value="founder">Founders</option>
+            </select>
+          </label>
+          <label>
+            Target industry
+            <select id="industry">
+              <option value="saas">B2B SaaS</option>
+              <option value="fintech">Fintech</option>
+              <option value="healthcare">Healthcare</option>
+              <option value="devtools">Developer tools</option>
+              <option value="ecommerce">E-commerce</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Why is this professionally relevant?
+          <textarea id="relevance">We help PM teams reduce churn in onboarding flows. I want to meet PM leaders improving activation and willing to become design partners.</textarea>
+        </label>
+
+        <label>
+          What is the exact ask?
+          <textarea id="ask">A 20-minute call to understand onboarding pain points and see whether our workflow assistant would be genuinely useful.</textarea>
+        </label>
+
+        <label>
+          Mutual context or trust path
+          <textarea id="trustContext">We share two founder investors and one previous design partner in common. The sender has a strong response history and no spam reports.</textarea>
+        </label>
+
+        <label>
+          Timing
+          <select id="urgency">
+            <option value="normal">Normal</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+
+        <button type="submit" class="button button-primary full-width">Screen this request</button>
+      </form>
+
+      <section class="card flat-card panel-card side-column-card">
+        <div class="panel-header">
+          <div>
+            <span class="panel-kicker">Receiver preferences</span>
+            <h2>Profile and policy</h2>
+          </div>
+          <span class="panel-chip">Step 2</span>
+        </div>
+
+        <label>
+          Receiver profile
+          <select id="receiverProfile"></select>
+        </label>
+
+        <div id="receiver-details" class="detail-card"></div>
+      </section>
+
+      <section class="card flat-card panel-card side-column-card">
+        <div class="panel-header">
+          <div>
+            <span class="panel-kicker">Decision</span>
+            <h2>Should this intro be surfaced?</h2>
+          </div>
+          <span class="panel-chip">Step 3</span>
+        </div>
+
+        <div id="decision-badge" class="decision-banner neutral">Awaiting review</div>
+        <p id="decision-summary" class="decision-summary muted">Run the request to see the professional-context summary.</p>
+
+        <div class="metric-box">
+          <div class="metric-row">
+            <span>Total score</span>
+            <strong id="total-score">—</strong>
+          </div>
+          <div class="metric-row">
+            <span>Outcome</span>
+            <strong id="status-text">—</strong>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Breakdown</h3>
+        <div id="score-breakdown" class="breakdown-list"></div>
+
+        <h3 class="subsection-title">Reasoning</h3>
+        <div id="reasons" class="reason-card muted">No decision yet.</div>
+
+        <h3 class="subsection-title">Next step</h3>
+        <div id="next-step" class="next-step-box muted">The next action will appear here.</div>
+
+        <div class="cta-row demo-actions">
+          <button id="copy-summary" class="button button-secondary small-button" type="button">Copy intro summary</button>
+          <button id="reset-request" class="button button-secondary small-button" type="button">Start new request</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
